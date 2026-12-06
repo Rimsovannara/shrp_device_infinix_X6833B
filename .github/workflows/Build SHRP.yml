@@ -145,7 +145,7 @@ jobs:
       - name: Upload SHRP build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SHRP-${{ env.DEVICE_CODENAME }}-A13-${{ github.run_number }}
+          name: SHRP-${{ env.DEVICE_CODENAME }}-A14-${{ github.run_number }}
           path: artifacts/
           retention-days: 30
           if-no-files-found: error
