@@ -1,24 +1,52 @@
-# SkyHawk Recovery Project (SHRP-Reborn) Device Tree for Infinix Note 30 (`X6833B`) — Android 13
+# SkyHawk Recovery (SHRP-Reborn) Device Tree for Infinix Note 30 (`X6833B`) — Android 14 (`240703V808`)
 
-Standalone **SkyHawk Recovery Project Reborn (`shrp-12.1`)** device tree for the **Infinix Note 30 (`X6833B`, MediaTek MT6789 / Helio G99)** targeting **Android 13 / XOS 13.0.0** (`230113V298` / `230113V299`, GKI `5.10.136`).
+Standalone SkyHawk Recovery Project (`SHRP-Reborn` / `shrp-12.1`) device tree for the **Infinix Note 30 (`X6833B`, MediaTek MT6789 / Helio G99)** targeting **Android 14 / XOS 14** (`X6833B-H894DEFGHI-U-GL-240703V808` / vendor `240703V680`, GKI `5.10.198` / `5.10.209` modules).
 
-## Highlights
-- All **202 exact `230113V298` (`5.10.136`)** kernel modules + patched `transsion_touch_patched.ko` for working touchscreen in recovery
-- Exact `230113V298` DTB (`209,006` B) & Virtual A/B `snapuserd`
-- Full Android 13 FBEv2 + Metadata Encryption decryption stack (Trustonic `mcDriverDaemon`, `libMcClient.so`, KeyMint, Gatekeeper, and 26 `230113V298` `mcRegistry` trustlets)
-- SHRP Dark theme, center notch padding, Express settings on `/data`, fixed USB (`adb`, `sideload`, `mtp`, `fastbootd`), and AWINIC `vibrator_single` haptics patch
+> **Hardware-Verified Live on Infinix Note 30 (`X6833B`)** — Boot, Novatek NT36672E touch (`fw_ver=0x22`), full `1080×2460` display & backlight (`2047/4095`), USB ADB, and Virtual A/B dynamic partitions all confirmed working.
 
-## Building from Source
+## Prebuilt Downloads ([GitHub Releases](https://github.com/Rimsovannara/shrp_device_infinix_X6833B/releases))
+
+### Android 14 / XOS 14 (`240703V808` — Latest, Recommended)
+- **Release**: [`v2.0-A14-240703V808`](https://github.com/Rimsovannara/shrp_device_infinix_X6833B/releases/tag/v2.0-A14-240703V808) (CI Run `47616699584`)
+- **Image**: [`vendor_boot.img`](https://github.com/Rimsovannara/shrp_device_infinix_X6833B/releases/download/v2.0-A14-240703V808/vendor_boot.img) (`64 MiB`, `LK_RAMDISK_SIZE`: `49.02 / 64.00 MiB`)
+- **SHA-256**: `1f65c785b2c6ca72661ead0c8e8fd0574df4852c16d7719e577e9687fba1ffba`
+
+### Android 13 / XOS 13 (`230113V298` — Legacy)
+- **Release**: [`v1.0-A13-230113V298`](https://github.com/Rimsovannara/shrp_device_infinix_X6833B/releases/tag/v1.0-A13-230113V298) (for devices still on Android 13 / `5.10.136` vendor firmware)
+
+## Device Specifications (`240703V808` / Android 14)
+
+| Component | Verified Value |
+| --- | --- |
+| Device / Model | `Infinix-X6833B` / `Infinix X6833B` (`Infinix NOTE 30`) |
+| SoC | MediaTek MT6789 (Helio G99 — `2× A76 @ 2.2 GHz + 6× A55 @ 2.0 GHz`, Mali-G57 MC2) |
+| Kernel / Modules | GKI `5.10.198-android12-9` / `5.10.209-android12-9` stock A14 modules |
+| Display & Touch | `1080 × 2460` 120 Hz IPS LCD, Novatek `NT36672E` TDDI (`novatek_ts_fw*.bin`, `mtk-tpd`) |
+| Recovery Partition | Virtual A/B — Recovery inside `vendor_boot` (`64 MiB`, boot header v4) |
+| Decryption / Features | Verified live on Android 14 & Android 17 (`/data/media/0` decrypted & mounted — FBEv2 + Trustonic KeyMint/Gatekeeper) |
+| Super Partition | `10,175,676,416` B (`main` max `10,173,579,264` B; `erofs` + `ext4`) |
+
+## What Works on Android 14 (`240703V808`)
+
+- **Clean Recovery & OS Boot**: Exact A14 `240703V808` / `240703V680` kernel modules, DTB, Virtual A/B `snapuserd`, and bootloader-compliant `LK_RAMDISK_SIZE` (`49.02 / 64.00 MiB`).
+- **Novatek NT36672E Touchscreen Fixed**: Bundles all 5 `/vendor/firmware/novatek_ts_fw*.bin` firmware images + patched `transsion_touch.ko` (verified live: `nvt_update_firmware success`, `fw_ver=0x22`, `PID=0x6292`).
+- **Storage, Decryption & Dynamic Partitions**: Verified live on Android 14 & Android 17 (`/data/media/0` decrypted & mounted — FBEv2 + Trustonic KeyMint/Gatekeeper).
+- **USB Connectivity & Haptics**: ADB, Sideload, MTP, `fastbootd`, and AWINIC `aw8622x_haptic` vibration support.
+
+## Flashing Instructions (Unlocked Bootloader)
 
 ```bash
-repo init --depth=1 -u https://github.com/SHRP-Reborn/manifest.git -b shrp-12.1
-repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
-git clone https://github.com/Rimsovannara/shrp_device_infinix_X6833B -b shrp-12.1 device/infinix/X6833B
-
-source build/envsetup.sh
-export ALLOW_MISSING_DEPENDENCIES=true
-lunch twrp_X6833B-eng
-mka -j$(nproc --all) adbd vendorbootimage
+fastboot flash vendor_boot vendor_boot.img
+fastboot reboot recovery
 ```
 
-Automated builds run in `.github/workflows/Build SHRP.yml`.
+> **Note for A/B devices:** Flash to your active slot (`fastboot flash vendor_boot vendor_boot.img` automatically targets the active slot, or specify `vendor_boot_a` / `vendor_boot_b`). Always keep a backup of your stock `vendor_boot` before flashing.
+
+## All Verified Infinix Note 30 (`X6833B`) A14 Recoveries & ROM Ports
+
+- **TWRP A14**: [recovery_device_infinix_X6833B](https://github.com/Rimsovannara/recovery_device_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
+- **OrangeFox R12.0 A14**: [ofox_device_infinix_X6833B](https://github.com/Rimsovannara/ofox_device_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
+- **PitchBlack Recovery (PBRP) A14**: [pbrp_device_infinix_X6833B](https://github.com/Rimsovannara/pbrp_device_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
+- **SkyHawk Recovery (SHRP-Reborn) A14**: [shrp_device_infinix_X6833B](https://github.com/Rimsovannara/shrp_device_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
+- **LineageOS 20.0 Recovery A14**: [lineage_recovery_infinix_X6833B](https://github.com/Rimsovannara/lineage_recovery_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
+- **HyperOS 4 China (Android 17) Port**: [hyperos4_port_infinix_X6833B](https://github.com/Rimsovannara/hyperos4_port_infinix_X6833B/releases)
