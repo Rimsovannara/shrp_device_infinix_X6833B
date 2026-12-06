@@ -36,6 +36,7 @@ Standalone SkyHawk Recovery Project (`SHRP-Reborn` / `shrp-12.1`) device tree fo
 ## Flashing Instructions (Unlocked Bootloader)
 
 ```bash
+adb reboot bootloader
 fastboot flash vendor_boot vendor_boot.img
 fastboot reboot recovery
 ```
@@ -49,4 +50,4 @@ fastboot reboot recovery
 - **PitchBlack Recovery (PBRP) A14**: [pbrp_device_infinix_X6833B](https://github.com/Rimsovannara/pbrp_device_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
 - **SkyHawk Recovery (SHRP-Reborn) A14**: [shrp_device_infinix_X6833B](https://github.com/Rimsovannara/shrp_device_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
 - **LineageOS 20.0 Recovery A14**: [lineage_recovery_infinix_X6833B](https://github.com/Rimsovannara/lineage_recovery_infinix_X6833B/releases/tag/v2.0-A14-240703V808)
-- **HyperOS 4 China (Android 17) Port**: [hyperos4_port_infinix_X6833B](https://github.com/Rimsovannara/hyperos4_port_infinix_X6833B/releases)
+- **HyperOS 4 China (Android 17) Champion Port (`r8`)**: [GitHub Repo](https://github.com/Rimsovannara/hyperos4_port_infinix_X6833B) · [1-Click Single ZIP (SourceForge)](https://sourceforge.net/projects/hyperos4-infinix-x6833b/files/HyperOS4-OS4.0.4.0.XOJCNXM-X6833B-Experimental-Port-r8.zip/download)
